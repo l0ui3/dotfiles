@@ -37,12 +37,21 @@ sed -i '' "s/^ZSH_THEME.*/ZSH_THEME=powerlevel10k\/powerlevel10k/g" ~/.zshrc
 # Custom P10K Config
 cp ../config/p10k.zsh ~/.p10k.zsh
 
+# Install zoxide (replaces autojump) and direnv (replaces virtualenv-autodetect)
+echo "[*] Installing zoxide and direnv..."
+brew install zoxide direnv
+
 # Install Oh-My-ZSH plugins
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-git clone https://github.com/RobertDeRose/virtualenv-autodetect.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/virtualenv-autodetect
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-sed -i '' "s/^plugins=(.*)$/plugins=(zsh-autosuggestions autojump virtualenv-autodetect zsh-syntax-highlighting kube-ps1)/g" ~/.zshrc
-echo 'ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#7A7A73"' >> ~/.zshrc
+ZSH_PLUGINS_DIR=${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins
+[[ -e $ZSH_PLUGINS_DIR/zsh-autosuggestions ]] || git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions $ZSH_PLUGINS_DIR/zsh-autosuggestions
+[[ -e $ZSH_PLUGINS_DIR/fast-syntax-highlighting ]] || git clone --depth=1 https://github.com/zdharma-continuum/fast-syntax-highlighting.git $ZSH_PLUGINS_DIR/fast-syntax-highlighting
+sed -i '' "s/^plugins=(.*)$/plugins=(zsh-autosuggestions fast-syntax-highlighting kube-ps1)/g" ~/.zshrc
+grep -q 'ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE' ~/.zshrc || echo 'ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#7A7A73"' >> ~/.zshrc
+
+# zoxide: `j foo` jumps like autojump, `ji` for interactive
+grep -q 'zoxide init' ~/.zshrc || echo 'eval "$(zoxide init zsh --cmd j)"' >> ~/.zshrc
+# direnv: per-project env via .envrc (e.g. `source .venv/bin/activate`)
+grep -q 'direnv hook' ~/.zshrc || echo 'eval "$(direnv hook zsh)"' >> ~/.zshrc
 
 # Ghostty config location
 echo 'XDG_CONFIG_HOME=~/.config' >> ~/.zshrc
