@@ -1,0 +1,44 @@
+# ── Homebrew ─────────────────────────────────────────────────────────
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"      # Apple silicon
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"         # Intel
+fi
+
+# ── History ──────────────────────────────────────────────────────────
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY          # share history across open shells
+setopt HIST_IGNORE_ALL_DUPS   # keep only the latest copy of a command
+setopt HIST_IGNORE_SPACE      # skip commands that start with a space
+setopt HIST_REDUCE_BLANKS
+
+# ── Completion ───────────────────────────────────────────────────────
+fpath=($HOMEBREW_PREFIX/share/zsh/site-functions $fpath)
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select                      # arrow-key menu
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'  # case-insensitive
+
+# ── Kubernetes ───────────────────────────────────────────────────────
+if (( $+commands[kubectl] )); then
+  source <(kubectl completion zsh)
+  alias k=kubectl
+  compdef k=kubectl
+fi
+
+# ── Tools ────────────────────────────────────────────────────────────
+(( $+commands[fzf] ))    && source <(fzf --zsh)         # Ctrl-R history, Ctrl-T files, Alt-C cd
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"   # z <partial dir name>
+
+# ── Prompt ───────────────────────────────────────────────────────────
+(( $+commands[starship] )) && eval "$(starship init zsh)"
+
+# ── Plugins (syntax highlighting must stay last) ─────────────────────
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  [[ -r $HOMEBREW_PREFIX/share/$plugin/$plugin.zsh ]] && source $HOMEBREW_PREFIX/share/$plugin/$plugin.zsh
+done
+unset plugin
+
+# ── Machine-specific extras (not tracked) ────────────────────────────
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
