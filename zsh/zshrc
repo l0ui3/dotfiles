@@ -27,6 +27,11 @@ if (( $+commands[kubectl] )); then
   compdef k=kubectl
 fi
 
+# ── Aliases ──────────────────────────────────────────────────────────
+alias ls='ls -G'          # colour
+alias ll='ls -lh'         # long, human-readable sizes
+alias la='ls -lAh'        # same, including hidden files
+
 # ── Tools ────────────────────────────────────────────────────────────
 (( $+commands[fzf] ))    && source <(fzf --zsh)         # Ctrl-R history, Ctrl-T files, Alt-C cd
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"   # z <partial dir name>
