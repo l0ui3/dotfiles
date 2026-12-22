@@ -1,6 +1,3 @@
-# Terminal
-cask "herdr-app"
-
 # Prompt
 brew "starship"
 
@@ -10,5 +7,18 @@ brew "zsh-syntax-highlighting"
 brew "fzf"
 brew "zoxide"
 
-# Kubernetes (kubectx also provides kubens and pulls in kubectl)
-brew "kubectx"
+# Kubernetes
+brew "kubernetes-cli"
+brew "kubectx"          # also provides kubens
+brew "helm"
+brew "k9s"
+
+# Network
+brew "mtr"
+
+# Apps
+cask "herdr-app"
+cask "orbstack"
+cask "sublime-text"
+cask "the-unarchiver"
+cask "vorssaint"
