@@ -23,7 +23,7 @@ The script is safe to re-run. It:
 ## What you get
 
 - **Herdr** terminal app.
-- **Starship** prompt, tokyo-night preset, with the current kube context and namespace.
+- **Starship** prompt, based on [CoryCharlton/starship-configuration](https://github.com/CoryCharlton/starship-configuration), with the current kube context and namespace, a 24-hour clock and the last command's duration.
 - **zsh-autosuggestions** and **zsh-syntax-highlighting**.
 - **fzf**: Ctrl-R history, Ctrl-T files, Alt-C change directory.
 - **zoxide**: `z <part of a directory name>`.
