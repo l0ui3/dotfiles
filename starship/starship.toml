@@ -75,8 +75,8 @@ format = '[( $all_status$ahead_behind)]($style)'
 style = "bold bg:color_bg3 fg:color_red"
 
 [hostname]
-format = "[@$hostname]($style)"
-ssh_only = true
+format = "[$hostname]($style)"
+ssh_only = false
 ssh_symbol = " "
 style = "bg:color_bg1 fg:color_white"
 
@@ -93,7 +93,7 @@ format = "[ $time]($style)"
 
 [username]
 disabled = false
-format = "[$user]($style)"
+format = "[$user@]($style)"
 show_always = false
 style_root = "bg:color_bg1 fg:color_red"
 style_user = "bg:color_bg1 fg:color_white"
